@@ -30,6 +30,14 @@ def shopSmart(orderList, fruitShops):
         fruitShops: List of FruitShops
     """
     "*** YOUR CODE HERE ***"
+    bestShop = fruitShops[0]
+    minCost = bestShop.getPriceOfOrder(orderList)
+    for shop in fruitShops:
+        if shop.getPriceOfOrder(orderList) < minCost:
+            minCost = shop.getPriceOfOrder(orderList)
+            bestShop = shop
+    return bestShop
+
     return None
 
 
